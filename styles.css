@@ -1,0 +1,611 @@
+:root {
+  color-scheme: light;
+  --veludo: #182746;
+  --parede: #ecdcc4;
+  --linho: #f8f2e8;
+  --cobre: #964c1a;
+  --cobre-escuro: #783a11;
+  --musgo: #444b28;
+  --musgo-escuro: #2f351b;
+  --oliva: #4d5236;
+  --tinta: #2a211c;
+  --tinta-suave: #55473d;
+  --titulo: "Tenor Sans", Optima, sans-serif;
+  --corpo: "Hanken Grotesk", system-ui, sans-serif;
+  --lateral: max(24px, (100% - 1180px) / 2);
+  --bloco: clamp(72px, 10vw, 136px);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--linho);
+  color: var(--tinta);
+  font: 400 1.1875rem/1.65 var(--corpo);
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #d98a4a;
+  outline-offset: 3px;
+}
+
+main > section {
+  padding: var(--bloco) var(--lateral);
+}
+
+.simbolos {
+  position: absolute;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px max(16px, (100% - 1320px) / 2);
+  background: var(--linho);
+}
+
+.marca {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.marca img {
+  width: 58px;
+}
+
+.marca .assinatura {
+  width: 136px;
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.insta {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--cobre);
+}
+
+.insta svg {
+  width: 28px;
+  height: 28px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--cobre);
+  color: #fff;
+  font: 700 1.0625rem var(--corpo);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.botao:hover {
+  background: var(--cobre-escuro);
+}
+
+.botao.claro {
+  background: var(--parede);
+  color: var(--veludo);
+}
+
+.botao.claro:hover {
+  background: #fff;
+}
+
+.botao.grande {
+  min-height: 60px;
+  padding: 0 28px;
+  font-size: 1.125rem;
+}
+
+.botao svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+main > .abertura {
+  display: grid;
+  padding: 0;
+  background: url("musgo.webp") var(--musgo);
+  color: var(--linho);
+}
+
+.abertura .botao.claro {
+  color: var(--musgo-escuro);
+}
+
+.abertura-foto {
+  order: -1;
+  height: min(48vh, 420px);
+}
+
+.abertura-texto {
+  padding: 36px 24px 56px;
+}
+
+.abertura h1 {
+  font-size: clamp(2.3rem, 4.9vw, 4.4rem);
+}
+
+.apoio {
+  max-width: 40ch;
+  margin: 20px 0 30px;
+  font-size: 1.25rem;
+}
+
+.registro {
+  margin-top: 26px;
+  color: var(--parede);
+  font-size: 1.0625rem;
+}
+
+.quadro {
+  overflow: hidden;
+}
+
+.quadro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abertura-foto img {
+  object-position: 50% 12%;
+  animation: aproximar 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes aproximar {
+  from {
+    transform: scale(1.1);
+  }
+}
+
+.animar .quadro:not(.abertura-foto) img {
+  clip-path: inset(0);
+  transition:
+    clip-path 1.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.animar .quadro.espera:not(.abertura-foto) img {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.14);
+}
+
+.cuidados {
+  display: grid;
+  gap: 40px;
+}
+
+.foto-orquidea {
+  display: none;
+}
+
+.lista-cuidados article {
+  padding: 28px 0;
+  border-top: 1px solid #cdb692;
+}
+
+.lista-cuidados article:last-child {
+  border-bottom: 1px solid #cdb692;
+}
+
+.lista-cuidados h3 {
+  margin-bottom: 10px;
+  color: var(--cobre);
+}
+
+.lista-cuidados p {
+  max-width: 54ch;
+  color: var(--tinta-suave);
+}
+
+.respiro {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+  background: var(--oliva);
+  color: var(--linho);
+}
+
+.respiro-texto > p {
+  max-width: 46ch;
+  margin: 22px 0 30px;
+}
+
+.respiro-texto > .respiro-nota {
+  margin: 18px 0 0;
+  font-size: 1.0625rem;
+}
+
+.respiro-cena {
+  text-align: center;
+}
+
+.respiro-circulo {
+  display: grid;
+  place-items: center;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--linho);
+  transform: scale(0.78);
+  transition: transform 6s ease-in-out;
+}
+
+.respiro-circulo img {
+  width: 66%;
+}
+
+.respiro-circulo.inspira {
+  transform: scale(1);
+  transition-duration: 4s;
+}
+
+.respiro-cena p {
+  margin-top: 8px;
+  font: 400 1.75rem var(--titulo);
+}
+
+.historia {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.foto-keila {
+  width: min(100%, 460px);
+  aspect-ratio: 4 / 5;
+}
+
+.historia p {
+  max-width: 58ch;
+  margin-top: 20px;
+  color: var(--tinta-suave);
+}
+
+.historia .fala {
+  margin: 26px 0 28px;
+  color: var(--cobre);
+  font: 400 1.5rem/1.4 var(--titulo);
+}
+
+main > .sala {
+  display: grid;
+  padding: 0;
+  background: url("trama.webp") 0 0 / 400px var(--parede);
+}
+
+.foto-sala {
+  aspect-ratio: 1568 / 1358;
+}
+
+.sala > div:last-child {
+  align-self: center;
+  padding: 48px 24px 64px;
+}
+
+.sala p {
+  max-width: 40ch;
+  margin-top: 20px;
+}
+
+.lista-avaliacoes {
+  display: grid;
+  gap: 40px;
+  margin-top: 44px;
+}
+
+.lista-avaliacoes blockquote {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+.lista-avaliacoes .principal blockquote {
+  font: 400 clamp(1.6rem, 3vw, 2.3rem) / 1.35 var(--titulo);
+}
+
+.lista-avaliacoes figcaption {
+  margin-top: 14px;
+  color: var(--cobre);
+  font-weight: 700;
+}
+
+.fonte {
+  margin-top: 40px;
+  color: var(--tinta-suave);
+  font-size: 1.0625rem;
+}
+
+.local {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  background: url("trama.webp") 0 0 / 400px var(--parede);
+}
+
+.local address {
+  margin: 26px 0 18px;
+  font-size: 1.375rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.telefone {
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--cobre-escuro);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+
+.mapa {
+  display: block;
+  background: var(--cobre);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.mapa svg {
+  display: block;
+  width: 100%;
+}
+
+.mapa span {
+  display: block;
+  padding: 15px;
+}
+
+.mapa:hover {
+  background: var(--cobre-escuro);
+}
+
+.quadra {
+  fill: #dcc6a4;
+}
+
+.rua {
+  fill: none;
+  stroke: var(--linho);
+  stroke-width: 26;
+}
+
+.praca {
+  transform: translateY(-4px);
+  fill: #a9ad86;
+}
+
+.copas {
+  fill: #6f7650;
+}
+
+.pino {
+  fill: var(--cobre);
+}
+
+.furo {
+  fill: var(--linho);
+}
+
+.mapa text {
+  fill: var(--tinta);
+  font: 700 24px var(--corpo);
+}
+
+.convite {
+  background: url("veludo.webp") var(--veludo);
+  color: var(--linho);
+}
+
+.convite p {
+  max-width: 44ch;
+  margin: 20px 0 30px;
+}
+
+.rodape {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 48px var(--lateral) 100px;
+  background: var(--tinta);
+  color: var(--parede);
+  font-size: 1.0625rem;
+}
+
+.rodape img {
+  width: 210px;
+}
+
+.rodape .insta {
+  margin-left: -10px;
+  color: inherit;
+}
+
+.aviso {
+  margin-top: 14px;
+}
+
+.flutuante {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--cobre);
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--linho);
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+
+.flutuante svg {
+  width: 34px;
+  height: 34px;
+}
+
+.flutuante.escondido {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (min-width: 860px) {
+  .marca img {
+    width: 72px;
+  }
+
+  .marca .assinatura {
+    width: 190px;
+  }
+
+  main > .abertura {
+    grid-template-columns: 54fr 46fr;
+    min-height: min(740px, 100vh - 88px);
+  }
+
+  .abertura-foto {
+    order: 0;
+    height: 100%;
+    max-height: 800px;
+  }
+
+  .abertura-texto {
+    align-self: center;
+    justify-self: end;
+    width: min(100%, 660px);
+    padding: 56px 64px 56px 24px;
+  }
+
+  .cuidados {
+    grid-template-columns: 5fr 7fr;
+    gap: 88px;
+  }
+
+  .foto-orquidea {
+    display: block;
+    width: 78%;
+    margin-top: 44px;
+  }
+
+  .respiro,
+  .local {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+  }
+
+  .historia {
+    grid-template-columns: 460px 1fr;
+    gap: 80px;
+  }
+
+  main > .sala {
+    grid-template-columns: 58fr 42fr;
+  }
+
+  .foto-sala {
+    max-height: 640px;
+  }
+
+  .sala > div:last-child {
+    padding: 64px;
+  }
+
+  .lista-avaliacoes {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 72px;
+  }
+
+  .principal {
+    grid-column: 1 / -1;
+    max-width: 860px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .abertura-foto img {
+    animation: none;
+  }
+
+  .respiro-circulo,
+  .respiro-circulo.inspira {
+    transform: none;
+    transition: none;
+  }
+}
